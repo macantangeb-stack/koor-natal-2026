@@ -13,7 +13,7 @@
     :root {
       --bg-dark: #030705;
       --doom-green: #00e676;
-      --doom-soft: #4dff9e;
+      --doom-soft: #69ffa8;
       --metal-light: #e9f2ed;
       --metal-mid: #a3b8ad;
     }
@@ -41,7 +41,9 @@
     .bg-image {
       position: fixed;
       inset: 0;
-      background-image: url("bg-doomsday.jpg");
+      background-color: var(--bg-dark);
+      /* GANTI nama file di bawah ini jika di GitHub berakhiran .jpeg atau .png */
+      background-image: url("./bg-doomsday.jpg");
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
@@ -50,21 +52,21 @@
     }
 
     @keyframes slowZoom {
-      0% { transform: scale(1); filter: brightness(0.85) contrast(1.05); }
-      100% { transform: scale(1.06); filter: brightness(0.95) contrast(1.1); }
+      0% { transform: scale(1); filter: brightness(0.95) contrast(1.05); }
+      100% { transform: scale(1.05); filter: brightness(1.05) contrast(1.1); }
     }
 
-    /* 2. Lapisan Gelap (Vignette) agar Teks Tetap Jelas Terbaca */
+    /* 2. Lapisan Vignette Lebih Terang di Tengah agar Istana & Huruf T Jelas */
     .bg-vignette {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 50%, rgba(2, 10, 6, 0.35) 0%, rgba(2, 8, 5, 0.72) 65%, rgba(1, 4, 2, 0.92) 100%);
+        radial-gradient(circle at 50% 48%, rgba(2, 10, 6, 0.12) 0%, rgba(2, 8, 5, 0.55) 68%, rgba(2, 5, 3, 0.9) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    /* 3. Efek Kabut Hijau Bergerak (2 Lapisan Berlawanan Arah) */
+    /* 3. Efek Kabut Hijau Bergerak */
     .fog-container {
       position: fixed;
       inset: 0;
@@ -80,7 +82,7 @@
       width: 220%;
       height: 85%;
       filter: blur(42px);
-      opacity: 0.45;
+      opacity: 0.42;
     }
 
     .fog-1 {
@@ -94,7 +96,7 @@
     .fog-2 {
       bottom: -5%;
       height: 100%;
-      opacity: 0.35;
+      opacity: 0.32;
       filter: blur(55px);
       background:
         radial-gradient(ellipse 30% 40% at 30% 45%, rgba(130, 255, 185, 0.16), transparent 68%),
@@ -163,7 +165,7 @@
       );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 24px rgba(0, 230, 118, 0.28));
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(0, 230, 118, 0.28));
       margin-bottom: 16px;
     }
 
@@ -172,7 +174,7 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 42px;
+      margin-bottom: 40px;
     }
 
     .line {
@@ -192,18 +194,18 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 230, 118, 0.4);
     }
 
-    /* Kotak Hitung Mundur Bergaya Panel Metalik */
+    /* Kotak Hitung Mundur */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
       max-width: 720px;
-      margin: 0 auto 38px;
+      margin: 0 auto 36px;
     }
 
     .time-box {
-      background: rgba(6, 18, 12, 0.68);
-      border: 1px solid rgba(130, 175, 150, 0.4);
+      background: rgba(6, 18, 12, 0.65);
+      border: 1px solid rgba(130, 175, 150, 0.42);
       border-bottom: 2px solid var(--doom-green);
       padding: 26px 12px;
       position: relative;
@@ -247,6 +249,7 @@
       color: #dceae2;
       text-transform: uppercase;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      margin-bottom: 30px;
     }
 
     .schedule-info strong {
@@ -264,7 +267,90 @@
       margin-bottom: 24px;
     }
 
-    /* Tampilan Rapi untuk Layar HP */
+    /* Tombol Pemutar Musik Gaya Doomsday */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      background: rgba(6, 22, 14, 0.85);
+      color: var(--metal-light);
+      border: 1px solid rgba(0, 230, 118, 0.5);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: 0 0 18px rgba(0, 230, 118, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(0, 230, 118, 0.18);
+      border-color: var(--doom-green);
+      box-shadow: 0 0 26px rgba(0, 230, 118, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .music-btn.playing {
+      border-color: var(--doom-green);
+      color: #ffffff;
+      box-shadow: 0 0 26px rgba(0, 230, 118, 0.45);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--doom-green);
+      border-radius: 1px;
+      transition: height 0.2s ease;
+    }
+
+    .music-btn.playing .eq-bars span {
+      animation: bounceBar 0.9s ease-in-out infinite alternate;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes bounceBar {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    .song-credit {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #c2d6cb;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Penyesuaian Khusus Layar HP agar Lingkaran Huruf T Utuh di Tengah */
+    @media (max-width: 768px) {
+      .bg-image {
+        background-size: 165% auto;
+        background-position: center 45%;
+        -webkit-mask-image: radial-gradient(ellipse 95% 58% at 50% 45%, #000 55%, transparent 100%);
+        mask-image: radial-gradient(ellipse 95% 58% at 50% 45%, #000 55%, transparent 100%);
+      }
+    }
+
     @media (max-width: 600px) {
       .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -277,6 +363,11 @@
         letter-spacing: 0.14em;
         font-size: 0.68rem;
         padding: 8px 16px;
+      }
+      .music-btn {
+        font-size: 0.72rem;
+        padding: 12px 18px;
+        letter-spacing: 0.12em;
       }
     }
   </style>
@@ -295,6 +386,11 @@
 
   <!-- Efek Percikan Hijau -->
   <canvas id="sparks"></canvas>
+
+  <!-- Pemutar Audio Backsound -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="./christmas-time.mp3" type="audio/mpeg" />
+  </audio>
 
   <main class="container">
     <div class="event-badge">Tugas Pelayanan Koor &bull; Misa Malam Natal</div>
@@ -333,6 +429,15 @@
     <p class="schedule-info">
       Kamis, <strong>24 Desember 2026</strong> &bull; <strong>19:00 WITA</strong>
     </p>
+
+    <!-- Kontrol Musik -->
+    <button id="musicBtn" class="music-btn" type="button">
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="musicText">Putar Backsound</span>
+    </button>
+    <p class="song-credit">Christmas Time — Michael W. Smith &amp; Joanna Carlson</p>
   </main>
 
   <script>
@@ -365,6 +470,30 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Kontrol Pemutar Musik
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicText = document.getElementById("musicText");
+
+    bgMusic.volume = 0.7;
+
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play()
+          .then(() => {
+            musicBtn.classList.add("playing");
+            musicText.textContent = "Jeda Backsound";
+          })
+          .catch(() => {
+            musicText.textContent = "File christmas-time.mp3 belum ditemukan";
+          });
+      } else {
+        bgMusic.pause();
+        musicBtn.classList.remove("playing");
+        musicText.textContent = "Putar Backsound";
+      }
+    });
 
     // Animasi Percikan Hijau & Perak Melayang
     const canvas = document.getElementById("sparks");
