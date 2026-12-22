@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Time is Here — Paduan Suara Santa Theresia Tangeb</title>
+
+  <!-- Font Sinematik (Gaya Poster Film) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:wght@300;400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #030705;
+      --doom-green: #00e676;
+      --doom-emerald: #0b5d38;
+      --metal-light: #e8f1ec;
+      --metal-mid: #8fa399;
+      --card-bg: rgba(8, 22, 15, 0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--metal-light);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px;
+    }
+
+    /* Efek Cahaya Kabut Hijau ala Avengers: Doomsday */
+    .bg-aura {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(11, 110, 65, 0.35) 0%, rgba(3, 18, 11, 0.75) 50%, #020503 100%);
+      z-index: 0;
+      animation: pulseAura 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseAura {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Kanvas Partikel Energi */
+    #sparks {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Konten Utama */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    /* Label Atas (Info Acara) */
+    .event-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--doom-green);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      background: rgba(0, 230, 118, 0.07);
+      padding: 8px 20px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.12);
+    }
+
+    /* Judul Utama Bergaya Metalik Doomsday */
+    .main-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(2.3rem, 7vw, 4.8rem);
+      line-height: 1.08;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #d7e5dd 42%,
+        #789c8a 75%,
+        #2b5742 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(0, 230, 118, 0.32));
+      margin-bottom: 18px;
+    }
+
+    /* Garis Pemisah & Nama Paduan Suara */
+    .choir-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .line {
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, var(--doom-green), transparent);
+      opacity: 0.7;
+    }
+
+    .choir-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #c8dcd0;
+      text-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
+    }
+
+    /* Kotak Hitung Mundur */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .time-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 230, 118, 0.28);
+      border-top: 2px solid var(--doom-green);
+      padding: 26px 12px;
+      position: relative;
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.65),
+        inset 0 0 25px rgba(0, 230, 118, 0.06);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .time-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 230, 118, 0.7);
+    }
+
+    .number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(0, 230, 118, 0.6);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--metal-mid);
+    }
+
+    /* Detail Jadwal di Bagian Bawah */
+    .schedule-info {
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      color: var(--metal-mid);
+      text-transform: uppercase;
+    }
+
+    .schedule-info strong {
+      color: var(--metal-light);
+      font-weight: 600;
+    }
+
+    /* Pesan Saat Hitung Mundur Selesai */
+    .live-message {
+      display: none;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      letter-spacing: 0.15em;
+      color: var(--doom-green);
+      text-shadow: 0 0 20px rgba(0, 230, 118, 0.6);
+      margin-bottom: 24px;
+    }
+
+    /* Tampilan Khusus Layar HP */
+    @media (max-width: 600px) {
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .line {
+        width: 28px;
+      }
+      .event-badge {
+        letter-spacing: 0.18em;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-aura"></div>
+  <canvas id="sparks"></canvas>
+
+  <main class="container">
+    <div class="event-badge">Tugas Pelayanan Koor • Misa Malam Natal</div>
+
+    <h1 class="main-title">Christmas Time is Here</h1>
+
+    <div class="choir-wrapper">
+      <span class="line"></span>
+      <p class="choir-name">Paduan Suara Santa Theresia Tangeb</p>
+      <span class="line"></span>
+    </div>
+
+    <div id="liveMessage" class="live-message">
+      WAKTUNYA MELAYANI • SELAMAT HARI NATAL
+    </div>
+
+    <section class="countdown-grid" id="countdown">
+      <div class="time-box">
+        <span class="number" id="days">00</span>
+        <span class="label">Hari</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="hours">00</span>
+        <span class="label">Jam</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="minutes">00</span>
+        <span class="label">Menit</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="seconds">00</span>
+        <span class="label">Detik</span>
+      </div>
+    </section>
+
+    <p class="schedule-info">
+      Kamis, <strong>24 Desember 2026</strong> &bull; Pukul <strong>19:00 WITA</strong>
+    </p>
+  </main>
+
+  <script>
+    // Target waktu: 24 Desember 2026, pukul 19:00 WITA (UTC+08:00)
+    const targetTime = new Date("2026-12-24T19:00:00+08:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetTime - now;
+
+      if (distance <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("liveMessage").style.display = "block";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Animasi Partikel Percikan Hijau & Perak di Latar Belakang
+    const canvas = document.getElementById("sparks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + Math.random() * 100;
+        this.size = Math.random() * 2.2 + 0.6;
+        this.speedY = Math.random() * 0.7 + 0.25;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.opacity = Math.random() * 0.65 + 0.2;
+        this.isGreen = Math.random() > 0.3;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        if (this.y < -10) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.isGreen
+          ? `rgba(0, 230, 118, ${this.opacity})`
+          : `rgba(220, 235, 228, ${this.opacity * 0.7})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 65; i++) {
+      const p = new Particle();
+      p.y = Math.random() * canvas.height;
+      particles.push(p);
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
