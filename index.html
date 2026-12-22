@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Christmas Time is Here — Paduan Suara Santa Theresia Tangeb</title>
 
-  <!-- Font Sinematik (Gaya Poster Film) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:wght@300;400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
@@ -39,7 +38,6 @@
       padding: 24px;
     }
 
-    /* Efek Cahaya Kabut Hijau ala Avengers: Doomsday */
     .bg-aura {
       position: fixed;
       inset: 0;
@@ -54,7 +52,6 @@
       100% { opacity: 1; transform: scale(1.06); }
     }
 
-    /* Kanvas Partikel Energi */
     #sparks {
       position: fixed;
       inset: 0;
@@ -62,7 +59,6 @@
       pointer-events: none;
     }
 
-    /* Konten Utama */
     .container {
       position: relative;
       z-index: 2;
@@ -72,7 +68,6 @@
       padding: 40px 20px;
     }
 
-    /* Label Atas (Info Acara) */
     .event-badge {
       display: inline-block;
       font-size: 0.78rem;
@@ -87,7 +82,6 @@
       box-shadow: 0 0 20px rgba(0, 230, 118, 0.12);
     }
 
-    /* Judul Utama Bergaya Metalik Doomsday */
     .main-title {
       font-family: 'Cinzel', serif;
       font-weight: 900;
@@ -108,7 +102,6 @@
       margin-bottom: 18px;
     }
 
-    /* Garis Pemisah & Nama Paduan Suara */
     .choir-wrapper {
       display: flex;
       align-items: center;
@@ -134,13 +127,12 @@
       text-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
     }
 
-    /* Kotak Hitung Mundur */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
       max-width: 720px;
-      margin: 0 auto 42px;
+      margin: 0 auto 40px;
     }
 
     .time-box {
@@ -179,12 +171,12 @@
       color: var(--metal-mid);
     }
 
-    /* Detail Jadwal di Bagian Bawah */
     .schedule-info {
       font-size: 0.9rem;
       letter-spacing: 0.14em;
       color: var(--metal-mid);
       text-transform: uppercase;
+      margin-bottom: 32px;
     }
 
     .schedule-info strong {
@@ -192,7 +184,6 @@
       font-weight: 600;
     }
 
-    /* Pesan Saat Hitung Mundur Selesai */
     .live-message {
       display: none;
       font-family: 'Cinzel', serif;
@@ -203,7 +194,81 @@
       margin-bottom: 24px;
     }
 
-    /* Tampilan Khusus Layar HP */
+    /* Tombol Pemutar Musik Gaya Doomsday */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      background: rgba(8, 28, 18, 0.85);
+      color: var(--metal-light);
+      border: 1px solid rgba(0, 230, 118, 0.45);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: 0 0 18px rgba(0, 230, 118, 0.15);
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(0, 230, 118, 0.16);
+      border-color: var(--doom-green);
+      box-shadow: 0 0 26px rgba(0, 230, 118, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .music-btn.playing {
+      border-color: var(--doom-green);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(0, 230, 118, 0.4);
+    }
+
+    /* Animasi Bar Equalizer */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--doom-green);
+      border-radius: 1px;
+      transition: height 0.2s ease;
+    }
+
+    .music-btn.playing .eq-bars span {
+      animation: bounceBar 0.9s ease-in-out infinite alternate;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .music-btn.playing .eq-bars span:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes bounceBar {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    .song-credit {
+      margin-top: 10px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--metal-mid);
+      opacity: 0.8;
+    }
+
     @media (max-width: 600px) {
       .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -216,6 +281,11 @@
         letter-spacing: 0.18em;
         font-size: 0.7rem;
       }
+      .music-btn {
+        font-size: 0.72rem;
+        padding: 12px 18px;
+        letter-spacing: 0.12em;
+      }
     }
   </style>
 </head>
@@ -223,6 +293,11 @@
 
   <div class="bg-aura"></div>
   <canvas id="sparks"></canvas>
+
+  <!-- Pemutar Audio Backsound -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="christmas-time.mp3" type="audio/mpeg" />
+  </audio>
 
   <main class="container">
     <div class="event-badge">Tugas Pelayanan Koor • Misa Malam Natal</div>
@@ -261,6 +336,15 @@
     <p class="schedule-info">
       Kamis, <strong>24 Desember 2026</strong> &bull; Pukul <strong>19:00 WITA</strong>
     </p>
+
+    <!-- Kontrol Musik -->
+    <button id="musicBtn" class="music-btn" type="button">
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="musicText">Putar Backsound</span>
+    </button>
+    <p class="song-credit">Christmas Time — Michael W. Smith &amp; Joanna Carlson</p>
   </main>
 
   <script>
@@ -294,7 +378,31 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Animasi Partikel Percikan Hijau & Perak di Latar Belakang
+    // Kontrol Pemutar Musik
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicText = document.getElementById("musicText");
+
+    bgMusic.volume = 0.7;
+
+    musicBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play()
+          .then(() => {
+            musicBtn.classList.add("playing");
+            musicText.textContent = "Jeda Backsound";
+          })
+          .catch(() => {
+            musicText.textContent = "File christmas-time.mp3 belum ditemukan";
+          });
+      } else {
+        bgMusic.pause();
+        musicBtn.classList.remove("playing");
+        musicText.textContent = "Putar Backsound";
+      }
+    });
+
+    // Animasi Partikel Percikan Hijau & Perak
     const canvas = document.getElementById("sparks");
     const ctx = canvas.getContext("2d");
     let particles = [];
