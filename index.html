@@ -7,16 +7,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:wght@300;400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg-dark: #030705;
       --doom-green: #00e676;
-      --doom-emerald: #0b5d38;
-      --metal-light: #e8f1ec;
-      --metal-mid: #8fa399;
-      --card-bg: rgba(8, 22, 15, 0.72);
+      --doom-soft: #4dff9e;
+      --metal-light: #e9f2ed;
+      --metal-mid: #a3b8ad;
     }
 
     * {
@@ -38,68 +37,134 @@
       padding: 24px;
     }
 
-    .bg-aura {
+    /* 1. Lapisan Gambar Background Huruf T & Istana */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      background-image: url("bg-doomsday.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1); filter: brightness(0.85) contrast(1.05); }
+      100% { transform: scale(1.06); filter: brightness(0.95) contrast(1.1); }
+    }
+
+    /* 2. Lapisan Gelap (Vignette) agar Teks Tetap Jelas Terbaca */
+    .bg-vignette {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 45%, rgba(11, 110, 65, 0.35) 0%, rgba(3, 18, 11, 0.75) 50%, #020503 100%);
-      z-index: 0;
-      animation: pulseAura 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseAura {
-      0% { opacity: 0.75; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1.06); }
-    }
-
-    #sparks {
-      position: fixed;
-      inset: 0;
+        radial-gradient(circle at 50% 50%, rgba(2, 10, 6, 0.35) 0%, rgba(2, 8, 5, 0.72) 65%, rgba(1, 4, 2, 0.92) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
+    /* 3. Efek Kabut Hijau Bergerak (2 Lapisan Berlawanan Arah) */
+    .fog-container {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .fog-layer {
+      position: absolute;
+      bottom: -15%;
+      left: -50%;
+      width: 220%;
+      height: 85%;
+      filter: blur(42px);
+      opacity: 0.45;
+    }
+
+    .fog-1 {
+      background:
+        radial-gradient(ellipse 32% 45% at 20% 75%, rgba(0, 190, 95, 0.32), transparent 70%),
+        radial-gradient(ellipse 38% 50% at 55% 85%, rgba(12, 110, 62, 0.45), transparent 72%),
+        radial-gradient(ellipse 35% 45% at 85% 70%, rgba(0, 210, 105, 0.28), transparent 70%);
+      animation: driftFogLeft 24s ease-in-out infinite alternate;
+    }
+
+    .fog-2 {
+      bottom: -5%;
+      height: 100%;
+      opacity: 0.35;
+      filter: blur(55px);
+      background:
+        radial-gradient(ellipse 30% 40% at 30% 45%, rgba(130, 255, 185, 0.16), transparent 68%),
+        radial-gradient(ellipse 40% 50% at 70% 80%, rgba(0, 165, 80, 0.32), transparent 70%),
+        radial-gradient(ellipse 28% 35% at 15% 85%, rgba(20, 95, 55, 0.4), transparent 70%);
+      animation: driftFogRight 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftFogLeft {
+      0% { transform: translate3d(-4%, 0, 0) scale(1); }
+      100% { transform: translate3d(12%, -3%, 0) scale(1.08); }
+    }
+
+    @keyframes driftFogRight {
+      0% { transform: translate3d(10%, 2%, 0) scale(1.05); }
+      100% { transform: translate3d(-8%, -2%, 0) scale(1); }
+    }
+
+    /* 4. Kanvas Percikan Api Hijau & Perak */
+    #sparks {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 5. Konten Utama */
     .container {
       position: relative;
-      z-index: 2;
-      max-width: 900px;
+      z-index: 4;
+      max-width: 920px;
       width: 100%;
       text-align: center;
-      padding: 40px 20px;
+      padding: 32px 16px;
     }
 
     .event-badge {
       display: inline-block;
       font-size: 0.78rem;
-      letter-spacing: 0.32em;
+      font-weight: 600;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--doom-green);
-      border: 1px solid rgba(0, 230, 118, 0.35);
-      background: rgba(0, 230, 118, 0.07);
-      padding: 8px 20px;
-      margin-bottom: 28px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 20px rgba(0, 230, 118, 0.12);
+      color: var(--metal-light);
+      border: 1px solid rgba(160, 200, 178, 0.45);
+      background: rgba(5, 18, 12, 0.78);
+      padding: 10px 24px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+      box-shadow: 0 0 24px rgba(0, 230, 118, 0.18);
     }
 
     .main-title {
       font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: clamp(2.3rem, 7vw, 4.8rem);
+      font-size: clamp(2.2rem, 6.8vw, 4.9rem);
       line-height: 1.08;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       background: linear-gradient(
         180deg,
         #ffffff 0%,
-        #d7e5dd 42%,
-        #789c8a 75%,
-        #2b5742 100%
+        #dbe6e0 38%,
+        #8a9e93 70%,
+        #4e6358 100%
       );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(0, 230, 118, 0.32));
-      margin-bottom: 18px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 24px rgba(0, 230, 118, 0.28));
+      margin-bottom: 16px;
     }
 
     .choir-wrapper {
@@ -107,81 +172,86 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 48px;
+      margin-bottom: 42px;
     }
 
     .line {
       height: 1px;
-      width: 60px;
+      width: 68px;
       background: linear-gradient(90deg, transparent, var(--doom-green), transparent);
-      opacity: 0.7;
+      box-shadow: 0 0 8px rgba(0, 230, 118, 0.7);
     }
 
     .choir-name {
       font-family: 'Cinzel', serif;
-      font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+      font-size: clamp(0.92rem, 2.3vw, 1.32rem);
       font-weight: 600;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #c8dcd0;
-      text-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
+      color: #e2f0e8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 230, 118, 0.4);
     }
 
+    /* Kotak Hitung Mundur Bergaya Panel Metalik */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
       max-width: 720px;
-      margin: 0 auto 40px;
+      margin: 0 auto 38px;
     }
 
     .time-box {
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 230, 118, 0.28);
-      border-top: 2px solid var(--doom-green);
+      background: rgba(6, 18, 12, 0.68);
+      border: 1px solid rgba(130, 175, 150, 0.4);
+      border-bottom: 2px solid var(--doom-green);
       padding: 26px 12px;
       position: relative;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.65),
-        inset 0 0 25px rgba(0, 230, 118, 0.06);
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+        0 14px 35px rgba(0, 0, 0, 0.75),
+        inset 0 0 24px rgba(0, 230, 118, 0.1);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
     .time-box:hover {
       transform: translateY(-4px);
-      border-color: rgba(0, 230, 118, 0.7);
+      border-color: var(--doom-green);
     }
 
     .number {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 5vw, 3.5rem);
       font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 0 18px rgba(0, 230, 118, 0.6);
+      color: #7dffb3;
+      text-shadow:
+        0 0 14px rgba(0, 230, 118, 0.75),
+        0 4px 12px rgba(0, 0, 0, 0.9);
       display: block;
       margin-bottom: 8px;
     }
 
     .label {
-      font-size: 0.75rem;
-      letter-spacing: 0.28em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--metal-mid);
     }
 
     .schedule-info {
-      font-size: 0.9rem;
-      letter-spacing: 0.14em;
-      color: var(--metal-mid);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.88rem, 2.2vw, 1.15rem);
+      letter-spacing: 0.16em;
+      color: #dceae2;
       text-transform: uppercase;
-      margin-bottom: 32px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
     .schedule-info strong {
-      color: var(--metal-light);
-      font-weight: 600;
+      color: #ffffff;
+      font-weight: 800;
     }
 
     .live-message {
@@ -189,118 +259,45 @@
       font-family: 'Cinzel', serif;
       font-size: clamp(1.3rem, 3.5vw, 2rem);
       letter-spacing: 0.15em;
-      color: var(--doom-green);
-      text-shadow: 0 0 20px rgba(0, 230, 118, 0.6);
+      color: var(--doom-soft);
+      text-shadow: 0 0 20px rgba(0, 230, 118, 0.75), 0 2px 10px rgba(0, 0, 0, 0.9);
       margin-bottom: 24px;
     }
 
-    /* Tombol Pemutar Musik Gaya Doomsday */
-    .music-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 26px;
-      background: rgba(8, 28, 18, 0.85);
-      color: var(--metal-light);
-      border: 1px solid rgba(0, 230, 118, 0.45);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.15);
-      transition: all 0.25s ease;
-    }
-
-    .music-btn:hover {
-      background: rgba(0, 230, 118, 0.16);
-      border-color: var(--doom-green);
-      box-shadow: 0 0 26px rgba(0, 230, 118, 0.35);
-      transform: translateY(-2px);
-    }
-
-    .music-btn.playing {
-      border-color: var(--doom-green);
-      color: #ffffff;
-      box-shadow: 0 0 24px rgba(0, 230, 118, 0.4);
-    }
-
-    /* Animasi Bar Equalizer */
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 14px;
-    }
-
-    .eq-bars span {
-      width: 3px;
-      height: 5px;
-      background: var(--doom-green);
-      border-radius: 1px;
-      transition: height 0.2s ease;
-    }
-
-    .music-btn.playing .eq-bars span {
-      animation: bounceBar 0.9s ease-in-out infinite alternate;
-    }
-
-    .music-btn.playing .eq-bars span:nth-child(2) {
-      animation-delay: 0.25s;
-    }
-
-    .music-btn.playing .eq-bars span:nth-child(3) {
-      animation-delay: 0.5s;
-    }
-
-    @keyframes bounceBar {
-      0% { height: 4px; }
-      100% { height: 14px; }
-    }
-
-    .song-credit {
-      margin-top: 10px;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      color: var(--metal-mid);
-      opacity: 0.8;
-    }
-
+    /* Tampilan Rapi untuk Layar HP */
     @media (max-width: 600px) {
       .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
       }
       .line {
-        width: 28px;
+        width: 24px;
       }
       .event-badge {
-        letter-spacing: 0.18em;
-        font-size: 0.7rem;
-      }
-      .music-btn {
-        font-size: 0.72rem;
-        padding: 12px 18px;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.14em;
+        font-size: 0.68rem;
+        padding: 8px 16px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-aura"></div>
+  <!-- Background Huruf T & Istana -->
+  <div class="bg-image"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- Efek Kabut Mengalir -->
+  <div class="fog-container" aria-hidden="true">
+    <div class="fog-layer fog-1"></div>
+    <div class="fog-layer fog-2"></div>
+  </div>
+
+  <!-- Efek Percikan Hijau -->
   <canvas id="sparks"></canvas>
 
-  <!-- Pemutar Audio Backsound -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="christmas-time.mp3" type="audio/mpeg" />
-  </audio>
-
   <main class="container">
-    <div class="event-badge">Tugas Pelayanan Koor • Misa Malam Natal</div>
+    <div class="event-badge">Tugas Pelayanan Koor &bull; Misa Malam Natal</div>
 
     <h1 class="main-title">Christmas Time is Here</h1>
 
@@ -311,7 +308,7 @@
     </div>
 
     <div id="liveMessage" class="live-message">
-      WAKTUNYA MELAYANI • SELAMAT HARI NATAL
+      WAKTUNYA MELAYANI &bull; SELAMAT HARI NATAL
     </div>
 
     <section class="countdown-grid" id="countdown">
@@ -334,17 +331,8 @@
     </section>
 
     <p class="schedule-info">
-      Kamis, <strong>24 Desember 2026</strong> &bull; Pukul <strong>19:00 WITA</strong>
+      Kamis, <strong>24 Desember 2026</strong> &bull; <strong>19:00 WITA</strong>
     </p>
-
-    <!-- Kontrol Musik -->
-    <button id="musicBtn" class="music-btn" type="button">
-      <span class="eq-bars" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </span>
-      <span id="musicText">Putar Backsound</span>
-    </button>
-    <p class="song-credit">Christmas Time — Michael W. Smith &amp; Joanna Carlson</p>
   </main>
 
   <script>
@@ -378,31 +366,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Kontrol Pemutar Musik
-    const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
-    const musicText = document.getElementById("musicText");
-
-    bgMusic.volume = 0.7;
-
-    musicBtn.addEventListener("click", () => {
-      if (bgMusic.paused) {
-        bgMusic.play()
-          .then(() => {
-            musicBtn.classList.add("playing");
-            musicText.textContent = "Jeda Backsound";
-          })
-          .catch(() => {
-            musicText.textContent = "File christmas-time.mp3 belum ditemukan";
-          });
-      } else {
-        bgMusic.pause();
-        musicBtn.classList.remove("playing");
-        musicText.textContent = "Putar Backsound";
-      }
-    });
-
-    // Animasi Partikel Percikan Hijau & Perak
+    // Animasi Percikan Hijau & Perak Melayang
     const canvas = document.getElementById("sparks");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -420,12 +384,12 @@
       }
       reset() {
         this.x = Math.random() * canvas.width;
-        this.y = canvas.height + Math.random() * 100;
-        this.size = Math.random() * 2.2 + 0.6;
-        this.speedY = Math.random() * 0.7 + 0.25;
-        this.speedX = (Math.random() - 0.5) * 0.35;
-        this.opacity = Math.random() * 0.65 + 0.2;
-        this.isGreen = Math.random() > 0.3;
+        this.y = canvas.height + Math.random() * 120;
+        this.size = Math.random() * 2.4 + 0.7;
+        this.speedY = Math.random() * 0.85 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.45;
+        this.opacity = Math.random() * 0.75 + 0.25;
+        this.isGreen = Math.random() > 0.25;
       }
       update() {
         this.y -= this.speedY;
@@ -433,16 +397,24 @@
         if (this.y < -10) this.reset();
       }
       draw() {
+        ctx.save();
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.isGreen
-          ? `rgba(0, 230, 118, ${this.opacity})`
-          : `rgba(220, 235, 228, ${this.opacity * 0.7})`;
+        if (this.isGreen) {
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = "rgba(0, 230, 118, 0.9)";
+          ctx.fillStyle = `rgba(90, 255, 160, ${this.opacity})`;
+        } else {
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = "rgba(220, 240, 230, 0.7)";
+          ctx.fillStyle = `rgba(225, 240, 232, ${this.opacity * 0.75})`;
+        }
         ctx.fill();
+        ctx.restore();
       }
     }
 
-    for (let i = 0; i < 65; i++) {
+    for (let i = 0; i < 75; i++) {
       const p = new Particle();
       p.y = Math.random() * canvas.height;
       particles.push(p);
