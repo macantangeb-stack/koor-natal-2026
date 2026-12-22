@@ -16,6 +16,7 @@
       --doom-soft: #69ffa8;
       --metal-light: #e9f2ed;
       --metal-mid: #a3b8ad;
+      --box-cut: clamp(7px, 1.4vw, 14px);
     }
 
     * {
@@ -26,6 +27,7 @@
 
     body {
       min-height: 100vh;
+      min-height: 100svh;
       background-color: var(--bg-dark);
       color: var(--metal-light);
       font-family: 'Montserrat', sans-serif;
@@ -34,7 +36,7 @@
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      padding: 28px 24px 105px;
+      padding: clamp(20px, 4vh, 36px) clamp(12px, 3vw, 24px) clamp(48px, 8vh, 72px);
     }
 
     /* 1. Lapisan Gambar Background Huruf T & Istana */
@@ -43,12 +45,22 @@
       inset: 0;
       background-color: var(--bg-dark);
       /* GANTI nama file di bawah ini jika di GitHub berakhiran .jpeg atau .png */
-      background-image: url("./bg-doomsday.jpeg");
+      background-image: url("./bg-doomsday.jpg");
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
       z-index: 0;
       animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    /* Menjaga lingkaran huruf T tetap utuh dan proporsional seperti desktop di layar vertikal (HP/Tablet) */
+    @media (orientation: portrait) {
+      .bg-image {
+        background-size: 185% auto;
+        background-position: center center;
+        -webkit-mask-image: radial-gradient(ellipse 98% 62% at 50% 50%, #000 58%, transparent 100%);
+        mask-image: radial-gradient(ellipse 98% 62% at 50% 50%, #000 58%, transparent 100%);
+      }
     }
 
     @keyframes slowZoom {
@@ -66,7 +78,7 @@
       pointer-events: none;
     }
 
-    /* 3. Kanvas Kabut Tebal Mengalir (Tanpa Percikan Hijau) */
+    /* 3. Kanvas Kabut Tebal Mengalir + Gundukan Salju Tipis Statis (di belakang teks) */
     #atmosphere {
       position: fixed;
       inset: 0;
@@ -81,10 +93,10 @@
       max-width: 920px;
       width: 100%;
       text-align: center;
-      padding: 24px 16px;
+      padding: clamp(12px, 2.5vh, 24px) clamp(4px, 1.5vw, 16px);
     }
 
-    /* 5. Kanvas Salju Turun & Gundukan Salju Statis di Bawah */
+    /* 5. Kanvas Butiran Salju Turun */
     #snow {
       position: fixed;
       inset: 0;
@@ -94,26 +106,26 @@
 
     .event-badge {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: clamp(0.56rem, 1.45vw, 0.78rem);
       font-weight: 600;
-      letter-spacing: 0.28em;
+      letter-spacing: clamp(0.11em, 0.35vw, 0.28em);
       text-transform: uppercase;
       color: var(--metal-light);
       border: 1px solid rgba(160, 200, 178, 0.45);
       background: rgba(5, 18, 12, 0.78);
-      padding: 10px 24px;
-      margin-bottom: 24px;
+      padding: clamp(6px, 1.2vw, 10px) clamp(14px, 2.8vw, 24px);
+      margin-bottom: clamp(14px, 2.6vh, 24px);
       backdrop-filter: blur(8px);
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
       box-shadow: 0 0 24px rgba(0, 230, 118, 0.18);
     }
 
     .main-title {
       font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: clamp(2.2rem, 6.8vw, 4.9rem);
+      font-size: clamp(1.55rem, 6.2vw, 4.9rem);
       line-height: 1.08;
-      letter-spacing: 0.08em;
+      letter-spacing: clamp(0.04em, 0.12vw, 0.08em);
       text-transform: uppercase;
       background: linear-gradient(
         180deg,
@@ -125,45 +137,48 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(0, 230, 118, 0.28));
-      margin-bottom: 16px;
+      margin-bottom: clamp(10px, 2vh, 16px);
     }
 
     .choir-wrapper {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin-bottom: 44px;
+      gap: clamp(8px, 2vw, 16px);
+      margin-bottom: clamp(24px, 4.5vh, 44px);
     }
 
     .line {
       height: 1px;
-      width: 68px;
+      width: clamp(18px, 6.5vw, 68px);
+      flex-shrink: 0;
       background: linear-gradient(90deg, transparent, var(--doom-green), transparent);
       box-shadow: 0 0 8px rgba(0, 230, 118, 0.7);
     }
 
     .choir-name {
       font-family: 'Cinzel', serif;
-      font-size: clamp(0.92rem, 2.3vw, 1.32rem);
+      font-size: clamp(0.68rem, 2.2vw, 1.32rem);
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: clamp(0.08em, 0.25vw, 0.2em);
       text-transform: uppercase;
       color: #e2f0e8;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 230, 118, 0.4);
     }
 
-    /* Grid & Pembungkus Kotak Countdown dengan Tumpukan Salju Statis */
+    /* Grid Tetap 4 Kolom di Semua Perangkat (HP, Tablet, Desktop) */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px 18px;
+      gap: clamp(7px, 2vw, 18px);
       max-width: 720px;
-      margin: 0 auto 38px;
+      width: 100%;
+      margin: 0 auto clamp(22px, 4vh, 38px);
     }
 
     .time-box-wrap {
       position: relative;
+      min-width: 0;
       transition: transform 0.3s ease;
     }
 
@@ -175,13 +190,22 @@
       background: rgba(6, 18, 12, 0.68);
       border: 1px solid rgba(150, 195, 172, 0.42);
       border-bottom: 2px solid var(--doom-green);
-      padding: 32px 12px 24px;
+      padding: clamp(16px, 3.4vw, 32px) clamp(4px, 1.2vw, 12px) clamp(12px, 2.4vw, 24px);
       position: relative;
       backdrop-filter: blur(8px);
       box-shadow:
         0 14px 35px rgba(0, 0, 0, 0.75),
         inset 0 0 24px rgba(0, 230, 118, 0.1);
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      clip-path: polygon(
+        var(--box-cut) 0,
+        calc(100% - var(--box-cut)) 0,
+        100% var(--box-cut),
+        100% calc(100% - var(--box-cut)),
+        calc(100% - var(--box-cut)) 100%,
+        var(--box-cut) 100%,
+        0 calc(100% - var(--box-cut)),
+        0 var(--box-cut)
+      );
       transition: border-color 0.3s ease;
     }
 
@@ -189,14 +213,14 @@
       border-color: var(--doom-green);
     }
 
-    /* Tumpukan Salju Statis di Atas Kotak Countdown */
+    /* Tumpukan Salju Statis di Atas Kotak Countdown (Skala Dinamis) */
     .snow-cap {
       position: absolute;
-      top: -11px;
-      left: 7px;
-      right: 7px;
-      width: calc(100% - 14px);
-      height: 24px;
+      top: clamp(-11px, -1.5vw, -6px);
+      left: clamp(3px, 0.8vw, 7px);
+      right: clamp(3px, 0.8vw, 7px);
+      width: calc(100% - clamp(6px, 1.6vw, 14px));
+      height: clamp(13px, 2.6vw, 24px);
       z-index: 3;
       pointer-events: none;
       filter:
@@ -204,39 +228,40 @@
         drop-shadow(0 0 8px rgba(190, 255, 228, 0.35));
     }
 
-    /* Variasi bentuk alami agar keempat kotak tidak persis sama */
     .time-box-wrap:nth-child(even) .snow-cap {
       transform: scaleX(-1);
     }
 
     .number {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(1.35rem, 5vw, 3.5rem);
       font-weight: 800;
+      line-height: 1.1;
       color: #7dffb3;
       text-shadow:
         0 0 14px rgba(0, 230, 118, 0.75),
         0 4px 12px rgba(0, 0, 0, 0.9);
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: clamp(4px, 0.9vw, 8px);
     }
 
     .label {
-      font-size: 0.76rem;
+      font-size: clamp(0.52rem, 1.3vw, 0.76rem);
       font-weight: 600;
-      letter-spacing: 0.26em;
+      letter-spacing: clamp(0.08em, 0.25vw, 0.26em);
       text-transform: uppercase;
       color: var(--metal-mid);
+      display: block;
     }
 
     .schedule-info {
       font-family: 'Cinzel', serif;
-      font-size: clamp(0.88rem, 2.2vw, 1.15rem);
-      letter-spacing: 0.16em;
+      font-size: clamp(0.72rem, 2.1vw, 1.15rem);
+      letter-spacing: clamp(0.08em, 0.2vw, 0.16em);
       color: #dceae2;
       text-transform: uppercase;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
-      margin-bottom: 30px;
+      margin-bottom: clamp(18px, 3.2vh, 30px);
     }
 
     .schedule-info strong {
@@ -247,26 +272,26 @@
     .live-message {
       display: none;
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.3rem, 3.5vw, 2rem);
-      letter-spacing: 0.15em;
+      font-size: clamp(1rem, 3.2vw, 2rem);
+      letter-spacing: 0.14em;
       color: var(--doom-soft);
       text-shadow: 0 0 20px rgba(0, 230, 118, 0.75), 0 2px 10px rgba(0, 0, 0, 0.9);
-      margin-bottom: 24px;
+      margin-bottom: clamp(16px, 2.5vh, 24px);
     }
 
     /* Tombol Pemutar Musik Gaya Doomsday */
     .music-btn {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 26px;
+      gap: clamp(8px, 1.5vw, 12px);
+      padding: clamp(10px, 1.6vw, 13px) clamp(16px, 3vw, 26px);
       background: rgba(6, 22, 14, 0.85);
       color: var(--metal-light);
       border: 1px solid rgba(0, 230, 118, 0.5);
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
+      font-size: clamp(0.66rem, 1.35vw, 0.78rem);
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: clamp(0.1em, 0.2vw, 0.18em);
       text-transform: uppercase;
       cursor: pointer;
       backdrop-filter: blur(8px);
@@ -322,43 +347,10 @@
 
     .song-credit {
       margin-top: 10px;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: #c2d6cb;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-    }
-
-    /* Penyesuaian Khusus Layar HP agar Lingkaran Huruf T Utuh di Tengah */
-    @media (max-width: 768px) {
-      .bg-image {
-        background-size: 165% auto;
-        background-position: center 45%;
-        -webkit-mask-image: radial-gradient(ellipse 95% 58% at 50% 45%, #000 55%, transparent 100%);
-        mask-image: radial-gradient(ellipse 95% 58% at 50% 45%, #000 55%, transparent 100%);
-      }
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 20px 16px 96px;
-      }
-      .countdown-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px 14px;
-      }
-      .line {
-        width: 24px;
-      }
-      .event-badge {
-        letter-spacing: 0.14em;
-        font-size: 0.68rem;
-        padding: 8px 16px;
-      }
-      .music-btn {
-        font-size: 0.72rem;
-        padding: 12px 18px;
-        letter-spacing: 0.12em;
-      }
+      font-size: clamp(0.62rem, 1.3vw, 0.74rem);
+      letter-spacing: clamp(0.06em, 0.15vw, 0.12em);
+      color: #d0e3d8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 1);
     }
   </style>
 </head>
@@ -368,7 +360,7 @@
   <div class="bg-image"></div>
   <div class="bg-vignette"></div>
 
-  <!-- Efek Kabut Tebal Mengalir -->
+  <!-- Efek Kabut Tebal Mengalir + Gundukan Salju Tipis Statis -->
   <canvas id="atmosphere"></canvas>
 
   <!-- Pemutar Audio Backsound -->
@@ -410,296 +402,3 @@
         <div class="time-box">
           <span class="number" id="days">00</span>
           <span class="label">Hari</span>
-        </div>
-      </div>
-
-      <div class="time-box-wrap">
-        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="url(#snowCapGrad)" d="M 2,18 C 14,9 36,3 64,5 C 88,7 104,1 136,4 C 164,6 184,11 198,18 C 194,25 182,22 172,26 C 158,31 146,20 130,22 C 114,24 106,30 90,26 C 74,22 64,29 48,25 C 34,21 24,27 12,24 C 6,22 3,21 2,18 Z" />
-        </svg>
-        <div class="time-box">
-          <span class="number" id="hours">00</span>
-          <span class="label">Jam</span>
-        </div>
-      </div>
-
-      <div class="time-box-wrap">
-        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="url(#snowCapGrad)" d="M 2,18 C 16,10 40,2 70,6 C 95,9 115,2 146,5 C 170,7 186,12 198,18 C 193,24 180,27 166,23 C 150,19 140,30 124,26 C 108,22 96,29 80,24 C 64,19 52,29 36,25 C 22,22 12,25 2,18 Z" />
-        </svg>
-        <div class="time-box">
-          <span class="number" id="minutes">00</span>
-          <span class="label">Menit</span>
-        </div>
-      </div>
-
-      <div class="time-box-wrap">
-        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="url(#snowCapGrad)" d="M 2,18 C 16,10 40,2 70,6 C 95,9 115,2 146,5 C 170,7 186,12 198,18 C 193,24 180,27 166,23 C 150,19 140,30 124,26 C 108,22 96,29 80,24 C 64,19 52,29 36,25 C 22,22 12,25 2,18 Z" />
-        </svg>
-        <div class="time-box">
-          <span class="number" id="seconds">00</span>
-          <span class="label">Detik</span>
-        </div>
-      </div>
-    </section>
-
-    <p class="schedule-info">
-      Kamis, <strong>24 Desember 2026</strong> &bull; <strong>19:00 WITA</strong>
-    </p>
-
-    <!-- Kontrol Musik -->
-    <button id="musicBtn" class="music-btn" type="button">
-      <span class="eq-bars" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </span>
-      <span id="musicText">Putar Backsound</span>
-    </button>
-    <p class="song-credit">Christmas Time — Michael W. Smith &amp; Joanna Carlson</p>
-  </main>
-
-  <!-- Efek Salju Turun & Gundukan Salju Statis -->
-  <canvas id="snow"></canvas>
-
-  <script>
-    // 1. COUNTDOWN: 24 Desember 2026, pukul 19:00 WITA (UTC+08:00)
-    const targetTime = new Date("2026-12-24T19:00:00+08:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = targetTime - now;
-
-      if (distance <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
-        document.getElementById("liveMessage").style.display = "block";
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("days").textContent = String(days).padStart(2, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // 2. KONTROL PEMUTAR MUSIK
-    const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
-    const musicText = document.getElementById("musicText");
-
-    bgMusic.volume = 0.7;
-
-    musicBtn.addEventListener("click", () => {
-      if (bgMusic.paused) {
-        bgMusic.play()
-          .then(() => {
-            musicBtn.classList.add("playing");
-            musicText.textContent = "Jeda Backsound";
-          })
-          .catch(() => {
-            musicText.textContent = "File christmas-time.mp3 belum ditemukan";
-          });
-      } else {
-        bgMusic.pause();
-        musicBtn.classList.remove("playing");
-        musicText.textContent = "Putar Backsound";
-      }
-    });
-
-    // 3. KANVAS ATMOSFER: KABUT TEBAL MENGALIR (TANPA API/PERCIKAN HIJAU)
-    const atmoCanvas = document.getElementById("atmosphere");
-    const atmoCtx = atmoCanvas.getContext("2d");
-
-    // Kanvas Salju Turun & Gundukan Salju Statis
-    const snowCanvas = document.getElementById("snow");
-    const snowCtx = snowCanvas.getContext("2d");
-
-    function createFogSprite(r, g, b) {
-      const size = 256;
-      const c = document.createElement("canvas");
-      c.width = size;
-      c.height = size;
-      const gCtx = c.getContext("2d");
-      const grad = gCtx.createRadialGradient(size / 2, size / 2, 10, size / 2, size / 2, size / 2);
-      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.55)`);
-      grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.28)`);
-      grad.addColorStop(0.75, `rgba(${r}, ${g}, ${b}, 0.08)`);
-      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-      gCtx.fillStyle = grad;
-      gCtx.fillRect(0, 0, size, size);
-      return c;
-    }
-
-    const greenFogSprite = createFogSprite(30, 175, 105);
-    const mistFogSprite = createFogSprite(175, 225, 200);
-
-    let fogPuffs = [];
-    let snowflakes = [];
-    let snowPile = [];
-    const pileStep = 4;
-    let pileMaxHeight = 52;
-
-    // Gundukan Salju Bawah Statis (tidak bertambah tinggi / tetap rapi)
-    function initStaticSnowPile() {
-      const count = Math.ceil(snowCanvas.width / pileStep) + 2;
-      const isMobile = snowCanvas.width < 600;
-      const baseHeight = isMobile ? 22 : 30;
-      pileMaxHeight = isMobile ? 42 : 56;
-      snowPile = new Float32Array(count);
-
-      for (let i = 0; i < count; i++) {
-        const t = (i * pileStep) / snowCanvas.width;
-        const hill =
-          Math.sin(t * Math.PI * 2.2 + 0.4) * (isMobile ? 9 : 13) +
-          Math.cos(t * Math.PI * 4.5) * (isMobile ? 4 : 6) +
-          Math.sin(t * Math.PI * 9) * 2;
-        snowPile[i] = Math.max(12, baseHeight + hill);
-      }
-    }
-
-    function initFog() {
-      fogPuffs = [];
-      const puffCount = window.innerWidth < 600 ? 18 : 28;
-      for (let i = 0; i < puffCount; i++) {
-        const layer = i % 3;
-        const width = (window.innerWidth < 600 ? 280 : 420) + Math.random() * 340;
-        const height = width * (0.48 + Math.random() * 0.22);
-        fogPuffs.push({
-          x: Math.random() * (atmoCanvas.width + width) - width * 0.5,
-          y: atmoCanvas.height * (0.35 + Math.random() * 0.65) - height * 0.35,
-          w: width,
-          h: height,
-          speedX: (0.45 + layer * 0.42) * (0.85 + Math.random() * 0.45),
-          swayPhase: Math.random() * Math.PI * 2,
-          swaySpeed: 0.005 + Math.random() * 0.008,
-          alpha: 0.34 + layer * 0.14 + Math.random() * 0.12,
-          sprite: Math.random() > 0.38 ? greenFogSprite : mistFogSprite
-        });
-      }
-    }
-
-    class Snowflake {
-      constructor(randomY = false) {
-        this.reset(randomY);
-      }
-      reset(randomY = false) {
-        this.x = Math.random() * snowCanvas.width;
-        this.y = randomY ? Math.random() * snowCanvas.height : -10 - Math.random() * 40;
-        this.radius = Math.random() * 2.6 + 1.1;
-        this.speedY = Math.random() * 1.15 + 0.55;
-        this.drift = Math.random() * 0.6 + 0.2;
-        this.phase = Math.random() * Math.PI * 2;
-        this.phaseSpeed = 0.012 + Math.random() * 0.02;
-        this.opacity = Math.random() * 0.6 + 0.38;
-      }
-      update() {
-        this.phase += this.phaseSpeed;
-        this.y += this.speedY;
-        this.x += Math.sin(this.phase) * this.drift + 0.25;
-
-        if (this.x > snowCanvas.width + 10) this.x = -10;
-        if (this.x < -10) this.x = snowCanvas.width + 10;
-
-        // Salju mendarat di gundukan statis lalu mengulang turun dari atas
-        const idx = Math.max(0, Math.min(snowPile.length - 1, Math.floor(this.x / pileStep)));
-        const groundY = snowCanvas.height - snowPile[idx];
-
-        if (this.y >= groundY) {
-          this.reset(false);
-        }
-      }
-      draw() {
-        snowCtx.beginPath();
-        snowCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(240, 252, 248, ${this.opacity})`;
-        snowCtx.fill();
-      }
-    }
-
-    function drawStaticSnowPile() {
-      snowCtx.save();
-      snowCtx.beginPath();
-      snowCtx.moveTo(0, snowCanvas.height);
-
-      for (let i = 0; i < snowPile.length; i++) {
-        const x = i * pileStep;
-        const y = snowCanvas.height - snowPile[i];
-        snowCtx.lineTo(x, y);
-      }
-
-      snowCtx.lineTo(snowCanvas.width, snowCanvas.height);
-      snowCtx.closePath();
-
-      const grad = snowCtx.createLinearGradient(0, snowCanvas.height - pileMaxHeight, 0, snowCanvas.height);
-      grad.addColorStop(0, "rgba(246, 255, 252, 0.96)");
-      grad.addColorStop(0.55, "rgba(210, 236, 226, 0.94)");
-      grad.addColorStop(1, "rgba(148, 185, 170, 0.96)");
-
-      snowCtx.shadowBlur = 14;
-      snowCtx.shadowColor = "rgba(180, 255, 225, 0.35)";
-      snowCtx.fillStyle = grad;
-      snowCtx.fill();
-      snowCtx.restore();
-    }
-
-    function setupCanvases() {
-      atmoCanvas.width = window.innerWidth;
-      atmoCanvas.height = window.innerHeight;
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-
-      initFog();
-      initStaticSnowPile();
-
-      snowflakes = [];
-      const flakeCount = window.innerWidth < 600 ? 75 : 130;
-      for (let i = 0; i < flakeCount; i++) snowflakes.push(new Snowflake(true));
-    }
-
-    window.addEventListener("resize", setupCanvases);
-    setupCanvases();
-
-    function animateAll() {
-      // 1. Gambar Kabut Mengalir
-      atmoCtx.clearRect(0, 0, atmoCanvas.width, atmoCanvas.height);
-
-      fogPuffs.forEach((f) => {
-        f.x += f.speedX;
-        f.swayPhase += f.swaySpeed;
-        const offsetY = Math.sin(f.swayPhase) * 14;
-
-        if (f.x - f.w * 0.2 > atmoCanvas.width) {
-          f.x = -f.w * 0.95;
-          f.y = atmoCanvas.height * (0.32 + Math.random() * 0.65) - f.h * 0.35;
-        }
-
-        atmoCtx.globalAlpha = f.alpha;
-        atmoCtx.drawImage(f.sprite, f.x, f.y + offsetY, f.w, f.h);
-      });
-      atmoCtx.globalAlpha = 1;
-
-      // 2. Gambar Salju Turun & Gundukan Salju Statis
-      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      snowflakes.forEach((flake) => {
-        flake.update();
-        flake.draw();
-      });
-      drawStaticSnowPile();
-
-      requestAnimationFrame(animateAll);
-    }
-
-    animateAll();
-  </script>
-</body>
-</html>
