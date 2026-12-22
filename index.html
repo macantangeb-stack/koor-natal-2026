@@ -34,8 +34,7 @@
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      /* Ruang ekstra di bawah agar tombol musik tidak tertutup tumpukan salju */
-      padding: 28px 24px 100px;
+      padding: 28px 24px 105px;
     }
 
     /* 1. Lapisan Gambar Background Huruf T & Istana */
@@ -67,7 +66,7 @@
       pointer-events: none;
     }
 
-    /* 3. Kanvas Kabut Tebal Mengalir & Percikan Hijau */
+    /* 3. Kanvas Kabut Tebal Mengalir (Tanpa Percikan Hijau) */
     #atmosphere {
       position: fixed;
       inset: 0;
@@ -85,7 +84,7 @@
       padding: 24px 16px;
     }
 
-    /* 5. Kanvas Salju Turun & Gundukan Salju Menumpuk (di depan tepi bawah) */
+    /* 5. Kanvas Salju Turun & Gundukan Salju Statis di Bawah */
     #snow {
       position: fixed;
       inset: 0;
@@ -134,7 +133,7 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
 
     .line {
@@ -154,55 +153,60 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 230, 118, 0.4);
     }
 
-    /* Kotak Hitung Mundur + Lapisan Salju Tipis di Tepi Atas */
+    /* Grid & Pembungkus Kotak Countdown dengan Tumpukan Salju Statis */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 20px 18px;
       max-width: 720px;
-      margin: 0 auto 36px;
+      margin: 0 auto 38px;
+    }
+
+    .time-box-wrap {
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .time-box-wrap:hover {
+      transform: translateY(-4px);
     }
 
     .time-box {
       background: rgba(6, 18, 12, 0.68);
       border: 1px solid rgba(150, 195, 172, 0.42);
       border-bottom: 2px solid var(--doom-green);
-      padding: 28px 12px 24px;
+      padding: 32px 12px 24px;
       position: relative;
-      overflow: hidden;
       backdrop-filter: blur(8px);
       box-shadow:
         0 14px 35px rgba(0, 0, 0, 0.75),
         inset 0 0 24px rgba(0, 230, 118, 0.1);
       clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: border-color 0.3s ease;
     }
 
-    /* Efek Salju Menumpuk Perlahan di Tepi Atas Kotak */
-    .time-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 0;
-      background:
-        radial-gradient(ellipse 35% 100% at 22% 0%, rgba(245, 255, 250, 0.95) 0%, rgba(215, 240, 230, 0.7) 55%, transparent 100%),
-        radial-gradient(ellipse 40% 100% at 55% 0%, rgba(255, 255, 255, 0.98) 0%, rgba(220, 245, 235, 0.75) 55%, transparent 100%),
-        radial-gradient(ellipse 35% 100% at 85% 0%, rgba(240, 255, 248, 0.9) 0%, rgba(210, 238, 226, 0.65) 55%, transparent 100%);
-      filter: drop-shadow(0 2px 6px rgba(210, 255, 235, 0.55));
-      pointer-events: none;
-      animation: frostBuild 28s ease-out forwards;
-    }
-
-    @keyframes frostBuild {
-      0% { height: 2px; opacity: 0.25; }
-      100% { height: 14px; opacity: 0.92; }
-    }
-
-    .time-box:hover {
-      transform: translateY(-4px);
+    .time-box-wrap:hover .time-box {
       border-color: var(--doom-green);
+    }
+
+    /* Tumpukan Salju Statis di Atas Kotak Countdown */
+    .snow-cap {
+      position: absolute;
+      top: -11px;
+      left: 7px;
+      right: 7px;
+      width: calc(100% - 14px);
+      height: 24px;
+      z-index: 3;
+      pointer-events: none;
+      filter:
+        drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65))
+        drop-shadow(0 0 8px rgba(190, 255, 228, 0.35));
+    }
+
+    /* Variasi bentuk alami agar keempat kotak tidak persis sama */
+    .time-box-wrap:nth-child(even) .snow-cap {
+      transform: scaleX(-1);
     }
 
     .number {
@@ -340,7 +344,7 @@
       }
       .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+        gap: 22px 14px;
       }
       .line {
         width: 24px;
@@ -364,13 +368,24 @@
   <div class="bg-image"></div>
   <div class="bg-vignette"></div>
 
-  <!-- Efek Kabut Tebal Mengalir + Percikan Hijau -->
+  <!-- Efek Kabut Tebal Mengalir -->
   <canvas id="atmosphere"></canvas>
 
   <!-- Pemutar Audio Backsound -->
   <audio id="bgMusic" loop preload="auto">
     <source src="./christmas-time.mp3" type="audio/mpeg" />
   </audio>
+
+  <!-- Definisi Gradasi Warna Tumpukan Salju Statis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+        <stop offset="60%" stop-color="#e3f6ee" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#a8cfbe" stop-opacity="0.92" />
+      </linearGradient>
+    </defs>
+  </svg>
 
   <main class="container">
     <div class="event-badge">Tugas Pelayanan Koor &bull; Misa Malam Natal</div>
@@ -388,21 +403,44 @@
     </div>
 
     <section class="countdown-grid" id="countdown">
-      <div class="time-box">
-        <span class="number" id="days">00</span>
-        <span class="label">Hari</span>
+      <div class="time-box-wrap">
+        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="url(#snowCapGrad)" d="M 2,18 C 14,9 36,3 64,5 C 88,7 104,1 136,4 C 164,6 184,11 198,18 C 194,25 182,22 172,26 C 158,31 146,20 130,22 C 114,24 106,30 90,26 C 74,22 64,29 48,25 C 34,21 24,27 12,24 C 6,22 3,21 2,18 Z" />
+        </svg>
+        <div class="time-box">
+          <span class="number" id="days">00</span>
+          <span class="label">Hari</span>
+        </div>
       </div>
-      <div class="time-box">
-        <span class="number" id="hours">00</span>
-        <span class="label">Jam</span>
+
+      <div class="time-box-wrap">
+        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="url(#snowCapGrad)" d="M 2,18 C 14,9 36,3 64,5 C 88,7 104,1 136,4 C 164,6 184,11 198,18 C 194,25 182,22 172,26 C 158,31 146,20 130,22 C 114,24 106,30 90,26 C 74,22 64,29 48,25 C 34,21 24,27 12,24 C 6,22 3,21 2,18 Z" />
+        </svg>
+        <div class="time-box">
+          <span class="number" id="hours">00</span>
+          <span class="label">Jam</span>
+        </div>
       </div>
-      <div class="time-box">
-        <span class="number" id="minutes">00</span>
-        <span class="label">Menit</span>
+
+      <div class="time-box-wrap">
+        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="url(#snowCapGrad)" d="M 2,18 C 16,10 40,2 70,6 C 95,9 115,2 146,5 C 170,7 186,12 198,18 C 193,24 180,27 166,23 C 150,19 140,30 124,26 C 108,22 96,29 80,24 C 64,19 52,29 36,25 C 22,22 12,25 2,18 Z" />
+        </svg>
+        <div class="time-box">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Menit</span>
+        </div>
       </div>
-      <div class="time-box">
-        <span class="number" id="seconds">00</span>
-        <span class="label">Detik</span>
+
+      <div class="time-box-wrap">
+        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="url(#snowCapGrad)" d="M 2,18 C 16,10 40,2 70,6 C 95,9 115,2 146,5 C 170,7 186,12 198,18 C 193,24 180,27 166,23 C 150,19 140,30 124,26 C 108,22 96,29 80,24 C 64,19 52,29 36,25 C 22,22 12,25 2,18 Z" />
+        </svg>
+        <div class="time-box">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Detik</span>
+        </div>
       </div>
     </section>
 
@@ -420,7 +458,7 @@
     <p class="song-credit">Christmas Time — Michael W. Smith &amp; Joanna Carlson</p>
   </main>
 
-  <!-- Efek Salju Turun & Menumpuk -->
+  <!-- Efek Salju Turun & Gundukan Salju Statis -->
   <canvas id="snow"></canvas>
 
   <script>
@@ -478,15 +516,14 @@
       }
     });
 
-    // 3. KANVAS ATMOSFER: KABUT TEBAL MENGALIR + PERCIKAN HIJAU
+    // 3. KANVAS ATMOSFER: KABUT TEBAL MENGALIR (TANPA API/PERCIKAN HIJAU)
     const atmoCanvas = document.getElementById("atmosphere");
     const atmoCtx = atmoCanvas.getContext("2d");
 
-    // Kanvas Salju Turun & Menumpuk
+    // Kanvas Salju Turun & Gundukan Salju Statis
     const snowCanvas = document.getElementById("snow");
     const snowCtx = snowCanvas.getContext("2d");
 
-    // Membuat tekstur gumpalan kabut lembut sekali saja (ringan untuk HP)
     function createFogSprite(r, g, b) {
       const size = 256;
       const c = document.createElement("canvas");
@@ -507,20 +544,26 @@
     const mistFogSprite = createFogSprite(175, 225, 200);
 
     let fogPuffs = [];
-    let sparks = [];
     let snowflakes = [];
     let snowPile = [];
-    const pileStep = 3; // Resolusi gundukan salju (setiap 3 piksel)
-    let maxPileHeight = 72;
+    const pileStep = 4;
+    let pileMaxHeight = 52;
 
-    function initSnowPile() {
+    // Gundukan Salju Bawah Statis (tidak bertambah tinggi / tetap rapi)
+    function initStaticSnowPile() {
       const count = Math.ceil(snowCanvas.width / pileStep) + 2;
-      maxPileHeight = Math.min(snowCanvas.height * 0.11, 75);
+      const isMobile = snowCanvas.width < 600;
+      const baseHeight = isMobile ? 22 : 30;
+      pileMaxHeight = isMobile ? 42 : 56;
       snowPile = new Float32Array(count);
-      // Lapisan dasar tipis bergelombang agar langsung terasa nuansa bersalju
+
       for (let i = 0; i < count; i++) {
-        const wave = Math.sin(i * 0.03) * 4 + Math.cos(i * 0.07) * 2.5;
-        snowPile[i] = 8 + wave;
+        const t = (i * pileStep) / snowCanvas.width;
+        const hill =
+          Math.sin(t * Math.PI * 2.2 + 0.4) * (isMobile ? 9 : 13) +
+          Math.cos(t * Math.PI * 4.5) * (isMobile ? 4 : 6) +
+          Math.sin(t * Math.PI * 9) * 2;
+        snowPile[i] = Math.max(12, baseHeight + hill);
       }
     }
 
@@ -528,7 +571,7 @@
       fogPuffs = [];
       const puffCount = window.innerWidth < 600 ? 18 : 28;
       for (let i = 0; i < puffCount; i++) {
-        const layer = i % 3; // 3 lapisan kedalaman agar alirannya terasa nyata
+        const layer = i % 3;
         const width = (window.innerWidth < 600 ? 280 : 420) + Math.random() * 340;
         const height = width * (0.48 + Math.random() * 0.22);
         fogPuffs.push({
@@ -542,43 +585,6 @@
           alpha: 0.34 + layer * 0.14 + Math.random() * 0.12,
           sprite: Math.random() > 0.38 ? greenFogSprite : mistFogSprite
         });
-      }
-    }
-
-    class Spark {
-      constructor() {
-        this.reset();
-        this.y = Math.random() * atmoCanvas.height;
-      }
-      reset() {
-        this.x = Math.random() * atmoCanvas.width;
-        this.y = atmoCanvas.height + Math.random() * 100;
-        this.size = Math.random() * 2.3 + 0.7;
-        this.speedY = Math.random() * 0.9 + 0.35;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.75 + 0.25;
-        this.isGreen = Math.random() > 0.22;
-      }
-      update() {
-        this.y -= this.speedY;
-        this.x += this.speedX;
-        if (this.y < -10) this.reset();
-      }
-      draw() {
-        atmoCtx.save();
-        atmoCtx.beginPath();
-        atmoCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        if (this.isGreen) {
-          atmoCtx.shadowBlur = 10;
-          atmoCtx.shadowColor = "rgba(0, 230, 118, 0.95)";
-          atmoCtx.fillStyle = `rgba(95, 255, 165, ${this.opacity})`;
-        } else {
-          atmoCtx.shadowBlur = 6;
-          atmoCtx.shadowColor = "rgba(220, 240, 230, 0.7)";
-          atmoCtx.fillStyle = `rgba(225, 242, 234, ${this.opacity * 0.75})`;
-        }
-        atmoCtx.fill();
-        atmoCtx.restore();
       }
     }
 
@@ -604,21 +610,11 @@
         if (this.x > snowCanvas.width + 10) this.x = -10;
         if (this.x < -10) this.x = snowCanvas.width + 10;
 
-        // Cek apakah salju mendarat di gundukan bawah
+        // Salju mendarat di gundukan statis lalu mengulang turun dari atas
         const idx = Math.max(0, Math.min(snowPile.length - 1, Math.floor(this.x / pileStep)));
         const groundY = snowCanvas.height - snowPile[idx];
 
         if (this.y >= groundY) {
-          // Tambah tumpukan salju secara halus di sekitar titik jatuh
-          const spread = 8;
-          const amount = this.radius * 0.42;
-          for (let offset = -spread; offset <= spread; offset++) {
-            const targetIdx = idx + offset;
-            if (targetIdx >= 0 && targetIdx < snowPile.length) {
-              const weight = Math.cos((offset / spread) * (Math.PI / 2));
-              snowPile[targetIdx] = Math.min(maxPileHeight, snowPile[targetIdx] + amount * weight);
-            }
-          }
           this.reset(false);
         }
       }
@@ -630,12 +626,7 @@
       }
     }
 
-    function drawSnowPile() {
-      // Haluskan bentuk gundukan agar alami seperti bukit salju lembut
-      for (let i = 1; i < snowPile.length - 1; i++) {
-        snowPile[i] = snowPile[i] * 0.96 + (snowPile[i - 1] + snowPile[i + 1]) * 0.02;
-      }
-
+    function drawStaticSnowPile() {
       snowCtx.save();
       snowCtx.beginPath();
       snowCtx.moveTo(0, snowCanvas.height);
@@ -649,8 +640,7 @@
       snowCtx.lineTo(snowCanvas.width, snowCanvas.height);
       snowCtx.closePath();
 
-      // Gradasi salju putih salju dengan sentuhan pantulan hijau malam Natal
-      const grad = snowCtx.createLinearGradient(0, snowCanvas.height - maxPileHeight, 0, snowCanvas.height);
+      const grad = snowCtx.createLinearGradient(0, snowCanvas.height - pileMaxHeight, 0, snowCanvas.height);
       grad.addColorStop(0, "rgba(246, 255, 252, 0.96)");
       grad.addColorStop(0.55, "rgba(210, 236, 226, 0.94)");
       grad.addColorStop(1, "rgba(148, 185, 170, 0.96)");
@@ -669,10 +659,7 @@
       snowCanvas.height = window.innerHeight;
 
       initFog();
-      initSnowPile();
-
-      sparks = [];
-      for (let i = 0; i < 65; i++) sparks.push(new Spark());
+      initStaticSnowPile();
 
       snowflakes = [];
       const flakeCount = window.innerWidth < 600 ? 75 : 130;
@@ -683,7 +670,7 @@
     setupCanvases();
 
     function animateAll() {
-      // 1. Gambar Kabut Mengalir & Percikan Hijau
+      // 1. Gambar Kabut Mengalir
       atmoCtx.clearRect(0, 0, atmoCanvas.width, atmoCanvas.height);
 
       fogPuffs.forEach((f) => {
@@ -701,18 +688,13 @@
       });
       atmoCtx.globalAlpha = 1;
 
-      sparks.forEach((s) => {
-        s.update();
-        s.draw();
-      });
-
-      // 2. Gambar Salju Turun & Gundukan Menumpuk
+      // 2. Gambar Salju Turun & Gundukan Salju Statis
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       snowflakes.forEach((flake) => {
         flake.update();
         flake.draw();
       });
-      drawSnowPile();
+      drawStaticSnowPile();
 
       requestAnimationFrame(animateAll);
     }
