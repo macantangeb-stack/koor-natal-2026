@@ -78,15 +78,28 @@
       pointer-events: none;
     }
 
-    /* 3. Kanvas Kabut Tebal Mengalir + Gundukan Salju Tipis Statis (di belakang teks) */
+    /* 3. Kanvas Efek Northern Lights (Aurora Borealis) */
+    #aurora {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      filter: blur(14px) saturate(1.25);
+      opacity: 0.85;
+    }
+
+    /* 4. Kanvas Kabut Tebal Mengalir + Gundukan Salju Tipis Statis (di belakang teks) */
     #atmosphere {
       position: fixed;
       inset: 0;
-      z-index: 2;
+      z-index: 3;
       pointer-events: none;
     }
 
-    /* 4. Konten Utama */
+    /* 5. Konten Utama */
     .container {
       position: relative;
       z-index: 4;
@@ -96,7 +109,7 @@
       padding: clamp(12px, 2.5vh, 24px) clamp(4px, 1.5vw, 16px);
     }
 
-    /* 5. Kanvas Butiran Salju Turun */
+    /* 6. Kanvas Butiran Salju Turun */
     #snow {
       position: fixed;
       inset: 0;
@@ -272,133 +285,4 @@
     .live-message {
       display: none;
       font-family: 'Cinzel', serif;
-      font-size: clamp(1rem, 3.2vw, 2rem);
-      letter-spacing: 0.14em;
-      color: var(--doom-soft);
-      text-shadow: 0 0 20px rgba(0, 230, 118, 0.75), 0 2px 10px rgba(0, 0, 0, 0.9);
-      margin-bottom: clamp(16px, 2.5vh, 24px);
-    }
-
-    /* Tombol Pemutar Musik Gaya Doomsday */
-    .music-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(8px, 1.5vw, 12px);
-      padding: clamp(10px, 1.6vw, 13px) clamp(16px, 3vw, 26px);
-      background: rgba(6, 22, 14, 0.85);
-      color: var(--metal-light);
-      border: 1px solid rgba(0, 230, 118, 0.5);
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.66rem, 1.35vw, 0.78rem);
-      font-weight: 600;
-      letter-spacing: clamp(0.1em, 0.2vw, 0.18em);
-      text-transform: uppercase;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.2);
-      transition: all 0.25s ease;
-    }
-
-    .music-btn:hover {
-      background: rgba(0, 230, 118, 0.18);
-      border-color: var(--doom-green);
-      box-shadow: 0 0 26px rgba(0, 230, 118, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .music-btn.playing {
-      border-color: var(--doom-green);
-      color: #ffffff;
-      box-shadow: 0 0 26px rgba(0, 230, 118, 0.45);
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 14px;
-    }
-
-    .eq-bars span {
-      width: 3px;
-      height: 5px;
-      background: var(--doom-green);
-      border-radius: 1px;
-      transition: height 0.2s ease;
-    }
-
-    .music-btn.playing .eq-bars span {
-      animation: bounceBar 0.9s ease-in-out infinite alternate;
-    }
-
-    .music-btn.playing .eq-bars span:nth-child(2) {
-      animation-delay: 0.25s;
-    }
-
-    .music-btn.playing .eq-bars span:nth-child(3) {
-      animation-delay: 0.5s;
-    }
-
-    @keyframes bounceBar {
-      0% { height: 4px; }
-      100% { height: 14px; }
-    }
-
-    .song-credit {
-      margin-top: 10px;
-      font-size: clamp(0.62rem, 1.3vw, 0.74rem);
-      letter-spacing: clamp(0.06em, 0.15vw, 0.12em);
-      color: #d0e3d8;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 1);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Background Huruf T & Istana -->
-  <div class="bg-image"></div>
-  <div class="bg-vignette"></div>
-
-  <!-- Efek Kabut Tebal Mengalir + Gundukan Salju Tipis Statis -->
-  <canvas id="atmosphere"></canvas>
-
-  <!-- Pemutar Audio Backsound -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="./christmas-time.mp3" type="audio/mpeg" />
-  </audio>
-
-  <!-- Definisi Gradasi Warna Tumpukan Salju Statis -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
-        <stop offset="60%" stop-color="#e3f6ee" stop-opacity="0.95" />
-        <stop offset="100%" stop-color="#a8cfbe" stop-opacity="0.92" />
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <main class="container">
-    <div class="event-badge">Tugas Pelayanan Koor &bull; Misa Malam Natal</div>
-
-    <h1 class="main-title">Christmas Time is Here</h1>
-
-    <div class="choir-wrapper">
-      <span class="line"></span>
-      <p class="choir-name">Paduan Suara Santa Theresia Tangeb</p>
-      <span class="line"></span>
-    </div>
-
-    <div id="liveMessage" class="live-message">
-      WAKTUNYA MELAYANI &bull; SELAMAT HARI NATAL
-    </div>
-
-    <section class="countdown-grid" id="countdown">
-      <div class="time-box-wrap">
-        <svg class="snow-cap" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="url(#snowCapGrad)" d="M 2,18 C 14,9 36,3 64,5 C 88,7 104,1 136,4 C 164,6 184,11 198,18 C 194,25 182,22 172,26 C 158,31 146,20 130,22 C 114,24 106,30 90,26 C 74,22 64,29 48,25 C 34,21 24,27 12,24 C 6,22 3,21 2,18 Z" />
-        </svg>
-        <div class="time-box">
-          <span class="number" id="days">00</span>
-          <span class="label">Hari</span>
+      font
