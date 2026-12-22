@@ -11,6 +11,9 @@
 
   <style>
     :root {
+      /* PENTING: Ganti tulisan di dalam tanda kutip persis sesuai nama file gambar di GitHub kamu */
+      --bg-file: url("./bg-doomsday.jpeg");
+
       --bg-dark: #030705;
       --doom-green: #00e676;
       --doom-soft: #69ffa8;
@@ -52,50 +55,43 @@
       pointer-events: none;
     }
 
-    .bg-stage {
+    .bg-image {
       position: relative;
       width: 100%;
       height: 100%;
+      /* Otomatis mencoba --bg-file, lalu fallback ke .jpg / .jpeg / .png */
+      background-image:
+        var(--bg-file),
+        url("./bg-doomsday.jpg"),
+        url("./bg-doomsday.jpeg"),
+        url("./bg-doomsday.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       animation: slowZoom 18s ease-in-out infinite alternate;
     }
 
-    .bg-img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-    }
-
-    /* Layar vertikal (HP/Tablet): leburkan ke-4 tepi gambar langsung ke warna latar #030705 tanpa mask-image */
+    /* Layar vertikal (HP/Tablet): ukuran pas 16:9 lalu tepi atas-bawah dilebur mulus ke #030705 */
     @media (orientation: portrait) {
-      .bg-stage {
-        width: min(192vw, 175vh);
-        height: auto;
+      .bg-image {
         flex-shrink: 0;
+        width: min(190vw, 175vh);
+        height: calc(min(190vw, 175vh) * 0.5625);
       }
 
-      .bg-img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-      }
-
-      .bg-stage::after {
+      .bg-image::after {
         content: "";
         position: absolute;
-        inset: -3px;
+        inset: -2px;
         pointer-events: none;
         background:
-          linear-gradient(to bottom, var(--bg-dark) 0%, var(--bg-dark) 6%, rgba(3, 7, 5, 0.78) 18%, transparent 34%),
-          linear-gradient(to top, var(--bg-dark) 0%, var(--bg-dark) 6%, rgba(3, 7, 5, 0.78) 18%, transparent 34%),
-          linear-gradient(to right, var(--bg-dark) 0%, var(--bg-dark) 4%, transparent 20%),
-          linear-gradient(to left, var(--bg-dark) 0%, var(--bg-dark) 4%, transparent 20%),
-          radial-gradient(ellipse 66% 70% at 50% 50%, transparent 42%, rgba(3, 7, 5, 0.68) 78%, var(--bg-dark) 97%);
+          linear-gradient(to bottom, #030705 0%, #030705 4%, rgba(3, 7, 5, 0.75) 14%, transparent 30%),
+          linear-gradient(to top, #030705 0%, #030705 4%, rgba(3, 7, 5, 0.75) 14%, transparent 30%),
+          radial-gradient(ellipse 68% 72% at 50% 50%, transparent 45%, rgba(3, 7, 5, 0.6) 80%, #030705 98%);
       }
     }
 
-    /* Animasi zoom murni tanpa filter agar warna tepi tetap 100% menyatu dengan #030705 */
+    /* Animasi zoom murni tanpa filter agar warna tepi 100% menyatu dengan latar gelap */
     @keyframes slowZoom {
       0% { transform: scale(1); }
       100% { transform: scale(1.05); }
@@ -404,10 +400,7 @@
 
   <!-- Background Huruf T & Istana -->
   <div class="bg-wrap" aria-hidden="true">
-    <div class="bg-stage">
-      <!-- GANTI nama file di bawah ini jika di GitHub berakhiran .jpeg atau .png -->
-      <img src="./bg-doomsday.jpeg" alt="" class="bg-img" />
-    </div>
+    <div class="bg-image"></div>
   </div>
   <div class="bg-vignette"></div>
 
@@ -574,7 +567,6 @@
     const snowCanvas = document.getElementById("snow");
     const snowCtx = snowCanvas.getContext("2d");
 
-    // Konfigurasi 3 Tirai Cahaya Aurora yang Menari Berbeda Kecepatan
     const auroraCurtains = [
       {
         yRatio: 0.24,
@@ -714,7 +706,6 @@
     const pileStep = 4;
     let pileMaxHeight = 22;
 
-    // Gundukan Salju Bawah Tipis & Statis
     function initStaticSnowPile() {
       const count = Math.ceil(atmoCanvas.width / pileStep) + 2;
       const isMobile = atmoCanvas.width < 600;
@@ -837,10 +828,8 @@
     setupCanvases();
 
     function animateAll(timestamp) {
-      // 1. Gambar Tirai Cahaya Northern Lights (Aurora)
       drawAurora(timestamp || 0);
 
-      // 2. Gambar Kabut Mengalir + Gundukan Salju Tipis di Lapisan Belakang Teks
       atmoCtx.clearRect(0, 0, atmoCanvas.width, atmoCanvas.height);
 
       fogPuffs.forEach((f) => {
@@ -860,7 +849,6 @@
 
       drawStaticSnowPile();
 
-      // 3. Gambar Butiran Salju Turun
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       snowflakes.forEach((flake) => {
         flake.update();
